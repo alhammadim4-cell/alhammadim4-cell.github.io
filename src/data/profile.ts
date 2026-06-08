@@ -18,13 +18,13 @@ export const profile: Profile = {
     ],
   },
   portrait: {
-    src: '/images/portrait-placeholder.svg',
+    src: '/images/portrait.jpg',
     alt: {
       en: 'Portrait of Mohammed Al Hammadi',
       ar: 'صورة محمد الحمادي',
     },
-    width: 900,
-    height: 1200,
+    width: 1000,
+    height: 1248,
   },
   email: 'alhammadim4@gmail.com',
   phone: '+971 55 500 00 68',

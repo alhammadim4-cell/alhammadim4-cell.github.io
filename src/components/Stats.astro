@@ -1,0 +1,62 @@
+---
+import type { Locale } from '../types';
+import { stats } from '../data/stats';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const heading = { en: 'Impact at a glance', ar: 'الأثر باختصار' }[locale];
+---
+
+<section class="stats" aria-label={heading}>
+  <div class="container">
+    <ul class="stats__grid">
+      {
+        stats.map((s) => (
+          <li class="stats__item reveal">
+            <span class="stats__value">{t(s.value, locale)}</span>
+            <span class="stats__label">{t(s.label, locale)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stats {
+    padding-block: var(--space-13);
+    border-block: 1px solid var(--border-subtle);
+  }
+  .stats__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-8);
+  }
+  .stats__item {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--accent);
+  }
+  .stats__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: var(--lh-tight);
+    color: var(--fg);
+  }
+  :root[lang='ar'] .stats__value {
+    font-family: var(--font-arabic);
+  }
+  .stats__label {
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    line-height: var(--lh-snug);
+    max-width: 22ch;
+  }
+</style>

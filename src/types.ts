@@ -48,6 +48,14 @@ export interface CredentialEntry {
   year: Localized;
 }
 
+export interface Stat {
+  id: string;
+  /** The headline figure, e.g. "14+" or "100%". Kept locale-neutral where possible. */
+  value: Localized;
+  /** Short caption under the figure. */
+  label: Localized;
+}
+
 export interface Initiative {
   id: string;
   title: Localized;

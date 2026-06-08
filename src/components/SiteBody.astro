@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../types';
 import Hero from './Hero.astro';
+import Stats from './Stats.astro';
 import About from './About.astro';
 import Experience from './Experience.astro';
 import Initiatives from './Initiatives.astro';
@@ -13,6 +14,7 @@ const { locale } = Astro.props;
 ---
 
 <Hero locale={locale} />
+<Stats locale={locale} />
 <About locale={locale} />
 <Experience locale={locale} />
 <Initiatives locale={locale} />
