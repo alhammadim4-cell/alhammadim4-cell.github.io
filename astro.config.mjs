@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // It is finalized at deploy time (e.g. https://<username>.github.io). The build is
 // origin-independent until then because internal links are root-relative.
 export default defineConfig({
-  site: 'https://example.github.io',
+  site: 'https://alhammadim4-cell.github.io',
   base: '/',
   trailingSlash: 'ignore',
   i18n: {
