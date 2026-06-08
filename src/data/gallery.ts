@@ -49,6 +49,17 @@ export const gallery: GalleryItem[] = [
     },
   },
   {
+    id: 'speaking',
+    src: '/images/gallery/speaking.jpg',
+    width: 960,
+    height: 1280,
+    caption: { en: 'Presenting at the University of Melbourne', ar: 'تقديم عرض في جامعة ملبورن' },
+    alt: {
+      en: 'Mohammed Al Hammadi speaking and gesturing behind a University of Melbourne lectern.',
+      ar: 'محمد الحمادي يتحدث ويشير بيده خلف منصة تحمل شعار جامعة ملبورن.',
+    },
+  },
+  {
     id: 'melbourne-certificate',
     src: '/images/gallery/melbourne-certificate.jpg',
     width: 960,
