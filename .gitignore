@@ -16,3 +16,5 @@ Thumbs.db
 
 # placeholder generator output is committed; logs are not
 install.log
+test-results/
+playwright-report/
