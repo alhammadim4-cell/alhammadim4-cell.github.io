@@ -5,6 +5,12 @@
 **Status**: Draft
 **Input**: User description: "Bilingual EN/AR professional portfolio website for Mohammed Al Hammadi using the CR7-inspired dark design system"
 
+## Clarifications
+
+### Session 2026-06-08
+
+- Q: How should the site's public web address be structured? → A: A GitHub Pages **user site** served at the **root path** (`https://<username>.github.io/`, base `/`). English lives at `/`, Arabic at `/ar/`. Absolute URLs (for `hreflang`, canonical, sitemap) resolve against that root. (The exact GitHub username — and therefore the absolute site origin — is supplied at deployment time; the build uses root-relative paths so it is origin-independent until then.)
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Discover Mohammed's professional profile (Priority: P1)
@@ -187,3 +193,6 @@ actions are present and each opens the correct destination.
   form is out of scope for this version.
 - The site is publicly hosted as a static site; no user accounts, no back-end application, no analytics
   dashboard are in scope.
+- The site is served at the root of a GitHub Pages user site (`<username>.github.io`, base `/`); English
+  at `/` and Arabic at `/ar/`. The absolute origin (GitHub username or a future custom domain) is set at
+  deployment time and does not block the build.
