@@ -1,0 +1,80 @@
+---
+import type { Locale } from '../types';
+import { initiatives } from '../data/initiatives';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const heading = { en: 'Key Initiatives', ar: 'أبرز المبادرات' }[locale];
+const title = { en: 'Selected achievements & national initiatives.', ar: 'إنجازات ومبادرات وطنية مختارة.' }[locale];
+---
+
+<section id="initiatives" class="section section--alt" aria-labelledby="init-title">
+  <div class="container">
+    <p class="eyebrow">{heading}</p>
+    <h2 id="init-title" class="section__title">{title}</h2>
+
+    <ul class="cards">
+      {
+        initiatives.map((item) => (
+          <li class="card">
+            {item.year && <span class="card__year">{item.year}</span>}
+            <h3 class="card__title">{t(item.title, locale)}</h3>
+            <p class="card__org">{t(item.organization, locale)}</p>
+            <p class="card__impact">{t(item.impact, locale)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-5);
+  }
+  .card {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-card);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    transition: transform var(--t-fast), border-color var(--t-fast);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .card__year {
+    align-self: start;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-small);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-block-end: var(--space-2);
+  }
+  :root[lang='ar'] .card__year {
+    font-family: var(--font-arabic);
+  }
+  .card__title {
+    font-size: var(--fs-h3);
+  }
+  .card__org {
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    margin-block-end: var(--space-2);
+  }
+  .card__impact {
+    line-height: var(--lh-body);
+  }
+</style>

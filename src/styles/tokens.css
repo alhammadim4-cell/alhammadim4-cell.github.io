@@ -1,0 +1,85 @@
+/*
+ * Design tokens — transcribed from www.cristianoronaldo.com-DESIGN.md
+ * Single source of visual truth (Constitution Principle I).
+ * Body sizing is nudged up from the reference's 14px to ~16–18px for WCAG readability
+ * (Principle III) while keeping the palette, condensed display type, pill controls,
+ * and one-orange-accent feel exactly as specified.
+ */
+:root {
+  /* ---- Color: accent ---- */
+  --c-orange: #ff671f;
+  --c-orange-hover: #e55a0a;
+  --c-orange-active: #cc4e09;
+  --c-error: #f54f00;
+
+  /* ---- Color: neutrals (dark only) ---- */
+  --c-black: #000000;
+  --c-near-black: #0b0b0b;
+  --c-charcoal: #151515;
+  --c-surface: #151515;
+  --c-white: #ffffff;
+  --c-white-60: rgba(255, 255, 255, 0.6);
+  --c-white-50: rgba(255, 255, 255, 0.5);
+  --c-white-12: rgba(255, 255, 255, 0.12);
+
+  /* semantic roles */
+  --bg: var(--c-black);
+  --bg-alt: var(--c-near-black);
+  --bg-surface: var(--c-charcoal);
+  --fg: var(--c-white);
+  --fg-muted: var(--c-white-60);
+  --accent: var(--c-orange);
+  --border-subtle: var(--c-white-12);
+
+  /* ---- Typography ---- */
+  --font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+
+  /* fluid type scale */
+  --fs-hero: clamp(2.75rem, 7vw, 5.5rem);
+  --fs-h2: clamp(1.75rem, 4vw, 2.75rem);
+  --fs-h3: clamp(1.25rem, 2.2vw, 1.6rem);
+  --fs-lead: clamp(1.1rem, 1.6vw, 1.4rem);
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-small: 0.9375rem; /* 15px */
+  --fs-eyebrow: 0.8125rem; /* 13px */
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+  --ls-wide: 0.18em;
+  --ls-display: 0.01em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-13: 3.25rem;
+  --space-16: 4rem;
+  --section-pad: clamp(3.5rem, 8vw, 6.5rem);
+  --gap-cluster: 1.5rem;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --container-wide: 1440px;
+
+  /* ---- Radius ---- */
+  --r-pill: 30px;
+  --r-card: 8px;
+  --r-full: 50%;
+
+  /* ---- Elevation ---- */
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.7);
+
+  /* ---- Motion ---- */
+  --t-fast: 200ms ease-out;
+  --t-med: 300ms ease-out;
+}

@@ -1,0 +1,49 @@
+---
+import type { Locale } from '../types';
+import { profile } from '../data/profile';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const rights = {
+  en: `© ${profile.displayName.en}. All rights reserved.`,
+  ar: `© ${profile.displayName.ar}. جميع الحقوق محفوظة.`,
+}[locale];
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span class="footer__name">{t(profile.fullName, locale)}</span>
+    <span class="footer__rights">{rights}</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-block-start: 1px solid var(--border-subtle);
+    padding-block: var(--space-8);
+    background: var(--bg-alt);
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+  }
+  .footer__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--fg);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  :root[lang='ar'] .footer__name {
+    font-family: var(--font-arabic);
+    text-transform: none;
+  }
+</style>

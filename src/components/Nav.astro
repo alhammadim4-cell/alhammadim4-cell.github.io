@@ -1,0 +1,207 @@
+---
+import type { Locale } from '../types';
+import { navItems } from '../data/nav';
+import { profile } from '../data/profile';
+import { t, localeHome } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+import LangToggle from './LangToggle.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const home = localeHome(locale);
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="nav__logo" href={home}>{t(profile.displayName, locale)}</a>
+
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="nav-menu" data-burger>
+      <span class="visually-hidden">{t(ui.menu, locale)}</span>
+      <span class="nav__burger-bar" aria-hidden="true"></span>
+      <span class="nav__burger-bar" aria-hidden="true"></span>
+      <span class="nav__burger-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav id="nav-menu" class="nav__menu" aria-label={t(ui.menu, locale)} data-menu>
+      <ul class="nav__list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a class="nav__link" href={`#${item.id}`} data-nav-link={item.id}>
+                {t(item.label, locale)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LangToggle locale={locale} />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]');
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  // Solid background after scrolling past the hero.
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu open/close.
+  const setOpen = (open: boolean) => {
+    burger?.setAttribute('aria-expanded', String(open));
+    menu?.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
+  };
+  burger?.addEventListener('click', () => setOpen(burger.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('.nav__link').forEach((l) => l.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  // Scroll-spy: mark the current section's link active.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const sections = links
+    .map((l) => document.getElementById(l.dataset.navLink || ''))
+    .filter((el): el is HTMLElement => Boolean(el));
+  if ('IntersectionObserver' in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((l) => l.classList.toggle('is-active', l.dataset.navLink === id));
+          }
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    transition: background var(--t-med), box-shadow var(--t-med);
+  }
+  .nav.is-scrolled {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-1);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 4.5rem;
+  }
+  .nav__logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+  }
+  :root[lang='ar'] .nav__logo {
+    font-family: var(--font-arabic);
+    text-transform: none;
+  }
+  .nav__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    list-style: none;
+    padding: 0;
+  }
+  .nav__link {
+    position: relative;
+    font-size: var(--fs-small);
+    padding-block: var(--space-2);
+    color: var(--c-white);
+    transition: color var(--t-fast);
+  }
+  .nav__link:hover,
+  .nav__link.is-active {
+    color: var(--accent);
+  }
+  .nav__link.is-active::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -2px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .nav__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .nav__burger-bar {
+    width: 22px;
+    height: 2px;
+    background: var(--c-white);
+    transition: transform var(--t-fast), opacity var(--t-fast);
+  }
+  .nav__burger[aria-expanded='true'] .nav__burger-bar:nth-child(2) {
+    transform: rotate(45deg) translate(1px, 1px);
+  }
+  .nav__burger[aria-expanded='true'] .nav__burger-bar:nth-child(3) {
+    opacity: 0;
+  }
+  .nav__burger[aria-expanded='true'] .nav__burger-bar:nth-child(4) {
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  @media (max-width: 768px) {
+    .nav__burger {
+      display: flex;
+      z-index: 60;
+    }
+    .nav__menu {
+      position: fixed;
+      inset: 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-10);
+      background: var(--bg);
+      transform: translateX(100%);
+      transition: transform var(--t-med);
+    }
+    :root[dir='rtl'] .nav__menu {
+      transform: translateX(-100%);
+    }
+    .nav__menu.is-open {
+      transform: translateX(0);
+    }
+    .nav__list {
+      flex-direction: column;
+      gap: var(--space-8);
+      font-size: 1.5rem;
+    }
+    .nav__link {
+      font-size: 1.5rem;
+    }
+  }
+</style>

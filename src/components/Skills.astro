@@ -1,0 +1,84 @@
+---
+import type { Locale } from '../types';
+import { skills } from '../data/skills';
+import { t } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<div class="skills">
+  <div class="skills__group">
+    <h3 class="skills__heading">{t(ui.expertise, locale)}</h3>
+    <ul class="skills__grid">
+      {skills.expertise.map((s) => <li class="skills__item">{t(s.label, locale)}</li>)}
+    </ul>
+  </div>
+
+  <div class="skills__group">
+    <h3 class="skills__heading">{t(ui.languages, locale)}</h3>
+    <ul class="skills__langs">
+      {
+        skills.languages.map((l) => (
+          <li class="skills__lang">
+            <span class="skills__lang-name">{t(l.label, locale)}</span>
+            <span class="skills__lang-level">{t(l.level, locale)}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .skills {
+    display: grid;
+    gap: var(--space-10);
+    margin-block-start: var(--space-10);
+  }
+  .skills__heading {
+    font-size: var(--fs-h3);
+    margin-block-end: var(--space-6);
+  }
+  .skills__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-3);
+  }
+  .skills__item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-card);
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--accent);
+    font-weight: 500;
+  }
+  .skills__langs {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .skills__lang {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-pill);
+    padding: var(--space-3) var(--space-6);
+  }
+  .skills__lang-name {
+    font-weight: 700;
+  }
+  .skills__lang-level {
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+  }
+</style>

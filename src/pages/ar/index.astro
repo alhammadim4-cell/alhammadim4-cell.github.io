@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteBody from '../../components/SiteBody.astro';
+import Footer from '../../components/Footer.astro';
+
+const locale = 'ar' as const;
+---
+
+<BaseLayout locale={locale}>
+  <SiteBody locale={locale} />
+  <Footer slot="footer" locale={locale} />
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../types';
+import { profile } from '../data/profile';
+import { t } from '../i18n/utils';
+import Skills from './Skills.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const paragraphs = t(profile.bio, locale);
+const heading = { en: 'About', ar: 'نبذة' }[locale];
+---
+
+<section id="about" class="section section--alt" aria-labelledby="about-title">
+  <div class="container">
+    <p class="eyebrow">{heading}</p>
+    <h2 id="about-title" class="section__title">
+      {{ en: 'Turning strategy into measurable results.', ar: 'تحويل الاستراتيجية إلى نتائج قابلة للقياس.' }[locale]}
+    </h2>
+    <div class="about__bio">
+      {paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <Skills locale={locale} />
+  </div>
+</section>
+
+<style>
+  .about__bio {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 65ch;
+    font-size: var(--fs-lead);
+    color: var(--fg-muted);
+  }
+  .about__bio :global(p) {
+    line-height: var(--lh-body);
+  }
+</style>

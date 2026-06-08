@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../types';
+import { otherLocale, localeHome, t } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const target = otherLocale(locale);
+const href = localeHome(target);
+---
+
+<a
+  class="lang-toggle"
+  href={href}
+  hreflang={target}
+  lang={target}
+  data-lang-toggle
+  aria-label={t(ui.switchLangAria, locale)}
+>
+  <span aria-hidden="true">{t(ui.switchToOther, locale)}</span>
+</a>
+
+<script>
+  // Progressive enhancement: keep the visitor on the same #section when switching language.
+  const toggle = document.querySelector<HTMLAnchorElement>('[data-lang-toggle]');
+  if (toggle) {
+    const base = toggle.getAttribute('href') || '/';
+    const sync = () => {
+      const hash = window.location.hash;
+      toggle.setAttribute('href', hash ? base.replace(/#.*$/, '') + hash : base);
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+  }
+</script>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    min-width: 48px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--c-white);
+    border-radius: var(--r-pill);
+    font-weight: 700;
+    font-size: var(--fs-small);
+    transition: color var(--t-fast), border-color var(--t-fast);
+  }
+  .lang-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../types';
+import { profile } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const title = {
+  en: `${profile.displayName.en} — Government Performance & Strategy Leader`,
+  ar: `${profile.displayName.ar} — قيادي في الأداء المؤسسي والاستراتيجية`,
+}[locale];
+
+const description = {
+  en: 'Mohammed Al Hammadi — UAE government performance-management and strategy leader. 14+ years across strategic planning, KPIs, performance auditing, and dashboards.',
+  ar: 'محمد الحمادي — قيادي حكومي إماراتي في إدارة الأداء المؤسسي والتخطيط الاستراتيجي، بخبرة تتجاوز 14 عامًا في مؤشرات الأداء والتدقيق ولوحات المعلومات.',
+}[locale];
+
+const site = Astro.site ?? new URL('https://example.github.io');
+const enUrl = new URL('/', site).href;
+const arUrl = new URL('/ar/', site).href;
+const canonical = locale === 'ar' ? arUrl : enUrl;
+const ogLocale = locale === 'ar' ? 'ar_AE' : 'en_US';
+const ogAltLocale = locale === 'ar' ? 'en_US' : 'ar_AE';
+const ogImage = new URL('/images/og-cover.svg', site).href;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="ar" href={arUrl} />
+<link rel="alternate" hreflang="x-default" href={enUrl} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={ogAltLocale} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />

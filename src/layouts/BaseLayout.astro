@@ -1,0 +1,48 @@
+---
+import '@fontsource/oswald/600.css';
+import '@fontsource/oswald/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/tajawal/400.css';
+import '@fontsource/tajawal/500.css';
+import '@fontsource/tajawal/700.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import type { Locale } from '../types';
+import { dir, htmlLang } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+import { t } from '../i18n/utils';
+import SEO from '../components/SEO.astro';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<!doctype html>
+<html lang={htmlLang(locale)} dir={dir(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SEO locale={locale} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t(ui.skipToContent, locale)}</a>
+    <Nav locale={locale} />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
+
+<style is:global>
+  body.menu-open {
+    overflow: hidden;
+  }
+</style>

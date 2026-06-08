@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151515"/>
+      <stop offset="1" stop-color="#0b0b0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.25" r="0.8">
+      <stop offset="0" stop-color="#ff671f" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff671f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#glow)"/>
+  <!-- stylised silhouette -->
+  <g fill="#000000" opacity="0.55">
+    <circle cx="450" cy="470" r="160"/>
+    <path d="M210 1200c0-165 108-300 240-300s240 135 240 300z"/>
+  </g>
+  <g fill="none" stroke="#ff671f" stroke-width="3" opacity="0.6">
+    <circle cx="450" cy="470" r="160"/>
+  </g>
+  <text x="450" y="1110" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-size="34" letter-spacing="6" fill="#ffffff" opacity="0.5">MOHAMMED AL HAMMADI</text>
+</svg>

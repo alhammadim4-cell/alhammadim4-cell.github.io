@@ -1,0 +1,162 @@
+---
+import type { Locale } from '../types';
+import { experience } from '../data/experience';
+import { credentials } from '../data/education';
+import { t } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const roles = [...experience].sort((a, b) => b.startYear - a.startYear);
+const education = credentials.filter((c) => c.kind === 'education');
+const certs = credentials.filter((c) => c.kind === 'certification');
+const heading = { en: 'Experience', ar: 'الخبرات' }[locale];
+const expTitle = { en: 'A 14-year career across banking and government education.', ar: 'مسيرة من 14 عامًا بين القطاع المصرفي والتعليم الحكومي.' }[locale];
+---
+
+<section id="experience" class="section" aria-labelledby="exp-title">
+  <div class="container">
+    <p class="eyebrow">{heading}</p>
+    <h2 id="exp-title" class="section__title">{expTitle}</h2>
+
+    <ol class="timeline">
+      {
+        roles.map((role) => (
+          <li class="timeline__item">
+            <span class="timeline__period">{t(role.period, locale)}</span>
+            <div class="timeline__body">
+              <h3 class="timeline__role">{t(role.title, locale)}</h3>
+              <p class="timeline__org">{t(role.organization, locale)}</p>
+              {role.highlights && (
+                <ul class="timeline__highlights">
+                  {t(role.highlights, locale).map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="credentials">
+      <div class="credentials__col">
+        <h3 class="credentials__heading">{t(ui.certifications, locale)}</h3>
+        <ul class="credentials__list">
+          {
+            certs.map((c) => (
+              <li>
+                <span class="credentials__title">{t(c.title, locale)}</span>
+                <span class="credentials__meta">{t(c.issuer, locale)} · {t(c.year, locale)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="credentials__col">
+        <h3 class="credentials__heading">{t(ui.education, locale)}</h3>
+        <ul class="credentials__list">
+          {
+            education.map((c) => (
+              <li>
+                <span class="credentials__title">{t(c.title, locale)}</span>
+                <span class="credentials__meta">{t(c.issuer, locale)} · {t(c.year, locale)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin-block-end: var(--space-16);
+    display: grid;
+    gap: var(--space-8);
+  }
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: var(--space-6);
+    padding-block-end: var(--space-8);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+  .timeline__item:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+  .timeline__period {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding-block-start: 0.15em;
+  }
+  :root[lang='ar'] .timeline__period {
+    font-family: var(--font-arabic);
+  }
+  .timeline__role {
+    font-size: var(--fs-h3);
+    margin-block-end: var(--space-1);
+  }
+  .timeline__org {
+    color: var(--fg-muted);
+    margin-block-end: var(--space-4);
+  }
+  .timeline__highlights {
+    display: grid;
+    gap: var(--space-2);
+    padding-inline-start: 1.1em;
+    color: var(--fg-muted);
+  }
+  .timeline__highlights li {
+    line-height: var(--lh-body);
+  }
+  .timeline__highlights li::marker {
+    color: var(--accent);
+  }
+
+  .credentials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-10);
+  }
+  .credentials__heading {
+    font-size: var(--fs-h3);
+    margin-block-end: var(--space-5);
+  }
+  .credentials__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .credentials__list li {
+    display: grid;
+    gap: var(--space-1);
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: var(--space-4);
+  }
+  .credentials__title {
+    font-weight: 700;
+  }
+  .credentials__meta {
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+  }
+
+  @media (max-width: 640px) {
+    .timeline__item {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

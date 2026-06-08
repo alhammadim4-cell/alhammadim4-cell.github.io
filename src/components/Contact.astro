@@ -1,0 +1,106 @@
+---
+import type { Locale } from '../types';
+import { profile } from '../data/profile';
+import { t } from '../i18n/utils';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const heading = { en: 'Contact', ar: 'تواصل' }[locale];
+const title = { en: 'Let’s connect.', ar: 'لنتواصل.' }[locale];
+const blurb = {
+  en: 'Open to collaboration on government performance, strategy, and institutional excellence.',
+  ar: 'مستعد للتعاون في مجالات الأداء الحكومي والاستراتيجية والتميز المؤسسي.',
+}[locale];
+const newTab = t(ui.opensNewTab, locale);
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container contact__inner">
+    <div>
+      <p class="eyebrow">{heading}</p>
+      <h2 id="contact-title" class="section__title">{title}</h2>
+      <p class="contact__blurb">{blurb}</p>
+    </div>
+
+    <div class="contact__actions">
+      <a class="btn btn-primary" href={`mailto:${profile.email}`}>{t(ui.emailMe, locale)}</a>
+      <a class="btn btn-ghost" href={profile.cvHref} download>{t(ui.downloadCv, locale)}</a>
+      <a
+        class="btn btn-ghost"
+        href={profile.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t(ui.linkedin, locale)}
+        <span class="visually-hidden">{newTab}</span>
+      </a>
+    </div>
+
+    <ul class="contact__details">
+      <li>
+        <span class="contact__label">{t(ui.email, locale)}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </li>
+      <li>
+        <span class="contact__label">{t(ui.phone, locale)}</span>
+        <a href={profile.phoneHref} dir="ltr">{profile.phone}</a>
+      </li>
+      <li>
+        <span class="contact__label">{t(ui.linkedin, locale)}</span>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+          /mohamed-al-hammadi<span class="visually-hidden"> {newTab}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact__inner {
+    display: grid;
+    gap: var(--space-10);
+  }
+  .contact__blurb {
+    font-size: var(--fs-lead);
+    color: var(--fg-muted);
+    max-width: 50ch;
+  }
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .contact__details {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-6);
+    border-block-start: 1px solid var(--border-subtle);
+    padding-block-start: var(--space-8);
+  }
+  .contact__details li {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .contact__label {
+    font-size: var(--fs-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: var(--ls-wide);
+    color: var(--fg-muted);
+  }
+  :root[lang='ar'] .contact__label {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .contact__details a {
+    font-weight: 500;
+    transition: color var(--t-fast);
+  }
+  .contact__details a:hover {
+    color: var(--accent);
+  }
+</style>

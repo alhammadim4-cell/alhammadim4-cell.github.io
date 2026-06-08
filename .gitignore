@@ -13,3 +13,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# placeholder generator output is committed; logs are not
+install.log

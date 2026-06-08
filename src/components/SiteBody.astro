@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../types';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Initiatives from './Initiatives.astro';
+import Contact from './Contact.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Hero locale={locale} />
+<About locale={locale} />
+<Experience locale={locale} />
+<Initiatives locale={locale} />
+<Contact locale={locale} />
