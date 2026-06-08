@@ -68,3 +68,12 @@ export interface NavItem {
   id: string;
   label: Localized;
 }
+
+export interface GalleryItem {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: Localized;
+  caption: Localized;
+}
