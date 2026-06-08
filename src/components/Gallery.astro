@@ -1,0 +1,80 @@
+---
+import type { Locale } from '../types';
+import { gallery } from '../data/gallery';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const heading = { en: 'Gallery', ar: 'معرض الصور' }[locale];
+const title = { en: 'Moments from the work.', ar: 'لمحات من العمل.' }[locale];
+---
+
+<section id="gallery" class="section" aria-labelledby="gallery-title">
+  <div class="container">
+    <p class="eyebrow">{heading}</p>
+    <h2 id="gallery-title" class="section__title">{title}</h2>
+
+    <ul class="gallery">
+      {
+        gallery.map((item) => (
+          <li class="gallery__item reveal">
+            <figure class="gallery__figure">
+              <img
+                src={item.src}
+                alt={t(item.alt, locale)}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="gallery__caption">{t(item.caption, locale)}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 3 280px;
+    column-gap: var(--space-5);
+  }
+  .gallery__item {
+    break-inside: avoid;
+    margin-block-end: var(--space-5);
+  }
+  .gallery__figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r-card);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+  }
+  .gallery__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--t-med);
+  }
+  .gallery__figure:hover img {
+    transform: scale(1.04);
+  }
+  .gallery__caption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: var(--space-8) var(--space-4) var(--space-3);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--c-white);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  }
+</style>
