@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../types';
 import { profile } from '../data/profile';
+import { t } from '../i18n/utils';
 
 interface Props {
   locale: Locale;
@@ -23,7 +24,36 @@ const arUrl = new URL('/ar/', site).href;
 const canonical = locale === 'ar' ? arUrl : enUrl;
 const ogLocale = locale === 'ar' ? 'ar_AE' : 'en_US';
 const ogAltLocale = locale === 'ar' ? 'en_US' : 'ar_AE';
-const ogImage = new URL('/images/og-cover.svg', site).href;
+const ogImage = new URL('/images/og-cover.png', site).href;
+const portraitUrl = new URL(profile.portrait.src, site).href;
+
+// Person structured data — lets search engines build a knowledge panel and
+// understand the entity behind the page. Localized to the active language.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t(profile.fullName, locale),
+  alternateName: t(profile.fullName, locale === 'ar' ? 'en' : 'ar'),
+  jobTitle: t(profile.tagline, locale),
+  description,
+  url: canonical,
+  image: portraitUrl,
+  email: `mailto:${profile.email}`,
+  telephone: profile.phoneHref.replace('tel:', ''),
+  worksFor: {
+    '@type': 'Organization',
+    name: {
+      en: 'Emirates Schools Establishment',
+      ar: 'مؤسسة الإمارات للتعليم المدرسي',
+    }[locale],
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'AE',
+  },
+  knowsLanguage: ['ar', 'en'],
+  sameAs: [profile.linkedin],
+};
 ---
 
 <title>{title}</title>
@@ -41,7 +71,13 @@ const ogImage = new URL('/images/og-cover.svg', site).href;
 <meta property="og:locale" content={ogLocale} />
 <meta property="og:locale:alternate" content={ogAltLocale} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={t(profile.portrait.alt, locale)} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

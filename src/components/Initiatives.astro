@@ -19,7 +19,7 @@ const title = { en: 'Selected achievements & national initiatives.', ar: 'إنج
     <ul class="cards">
       {
         initiatives.map((item) => (
-          <li class="card">
+          <li class="card reveal">
             {item.year && <span class="card__year">{item.year}</span>}
             <h3 class="card__title">{t(item.title, locale)}</h3>
             <p class="card__org">{t(item.organization, locale)}</p>
