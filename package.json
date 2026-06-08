@@ -13,7 +13,7 @@
     "cv": "node scripts/make-cv-pdf.mjs",
     "og": "node scripts/make-og-image.mjs",
     "test:e2e": "playwright test",
-    "test:a11y": "npx --yes pa11y http://localhost:4321/ && npx --yes pa11y http://localhost:4321/ar/"
+    "test:a11y": "npx --yes pa11y --standard WCAG2AA --config .pa11y.json http://localhost:4321/ && npx --yes pa11y --standard WCAG2AA --config .pa11y.json http://localhost:4321/ar/"
   },
   "dependencies": {
     "astro": "^5.6.1",
