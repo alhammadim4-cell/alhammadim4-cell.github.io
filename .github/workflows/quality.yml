@@ -47,6 +47,8 @@ jobs:
       - name: Wait for server
         run: npx --yes wait-on http://localhost:4321
       - name: Accessibility (WCAG 2.2 AA) on both locales
+        # --config .pa11y.json passes --no-sandbox so pa11y's Chromium can launch
+        # on the Ubuntu 24.04 runner (unprivileged user namespaces blocked by AppArmor).
         run: |
-          npx --yes pa11y --standard WCAG2AA http://localhost:4321/
-          npx --yes pa11y --standard WCAG2AA http://localhost:4321/ar/
+          npx --yes pa11y --standard WCAG2AA --config .pa11y.json http://localhost:4321/
+          npx --yes pa11y --standard WCAG2AA --config .pa11y.json http://localhost:4321/ar/
